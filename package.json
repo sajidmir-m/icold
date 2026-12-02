@@ -1,0 +1,13 @@
+{
+  "name": "icold-workflow",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:local": "concurrently -n db,api,web -c yellow,blue,green \"npm --prefix server run db:local\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "db:local": "npm --prefix server run db:local",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}
